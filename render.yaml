@@ -1,0 +1,34 @@
+# Render Blueprint for Inventory Monitoring and Reporting System Backend
+services:
+  - type: web
+    name: inventory-monitoring-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: "inventory_management_db"
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_USE_SSL
+        value: "true"
+      - key: DB_CREATE_IF_NOT_EXIST
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: SEED_DATA
+        value: "true"
+      - key: INCLUDE_ERROR_DETAILS
+        value: "false"
+      - key: JAVA_OPTS
+        value: "-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0"
